@@ -1,4 +1,3 @@
-@"
 # ================================================================
 # OXE_PROYECT Git Ignore
 # Versionamos el servidor completo, excepto secretos, runtime,
@@ -24,7 +23,6 @@ log/
 crashes/
 crash-data/
 *.log
-
 
 # Node / build noise
 node_modules/
@@ -55,8 +53,8 @@ FXServer.exe
 **/streams/**
 
 # CFX default map folders
-resources/\[cfx\]/\[gamemodes\]/\[maps\]/
-resources/\[cfx\]/\[gamemodes\]/\[maps\]/**
+resources/[cfx]/[gamemodes]/[maps]/
+resources/[cfx]/[gamemodes]/[maps]/**
 
 # Common FiveM/GTA streamed map/model assets
 *.ymap
@@ -72,4 +70,3 @@ resources/\[cfx\]/\[gamemodes\]/\[maps\]/**
 
 # Temporary files
 *.tmp
-"@ | Set-Content .gitignore -Encoding UTF8
