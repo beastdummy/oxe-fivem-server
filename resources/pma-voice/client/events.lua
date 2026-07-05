@@ -30,7 +30,7 @@ AddEventHandler('mumbleConnected', function(address, isReconnecting)
 		index = mode,
 		distance = voiceModeData[1],
 		mode = voiceModeData[2],
-	}, true)
+	}, false)
 
 	handleInitialState()
 

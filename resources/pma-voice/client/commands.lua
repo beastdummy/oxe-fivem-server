@@ -8,7 +8,7 @@ RegisterCommand('setvoiceintent', function(source, args)
 		elseif intent == 'music' then
 			MumbleSetAudioInputIntent(`music`)
 		end
-		LocalPlayer.state:set('voiceIntent', intent, true)
+		LocalPlayer.state:set('voiceIntent', intent, false)
 	end
 end)
 TriggerEvent('chat:addSuggestion', '/setvoiceintent', 'Sets the players voice intent', {
@@ -34,12 +34,17 @@ end)
 
 function setProximityState(proximityRange, isCustom)
 	local voiceModeData = Cfg.voiceModes[mode]
+	local distance = proximityRange
+	local name = voiceModeData and voiceModeData[2] or 'Custom'
+
 	MumbleSetTalkerProximity(proximityRange + 0.0)
+
 	LocalPlayer.state:set('proximity', {
 		index = mode,
-		distance = proximityRange,
-		mode = isCustom and "Custom" or voiceModeData[2],
-	}, true)
+		distance = distance,
+		mode = name,
+	}, false)
+
 	sendUIMessage({
 		-- JS expects this value to be - 1, "custom" voice is on the last index
 		voiceMode = isCustom and #Cfg.voiceModes or mode - 1

@@ -207,7 +207,7 @@ RegisterCommand('+radiotalk', function()
 			end
 			CreateThread(function()
 				TriggerEvent("pma-voice:radioActive", true)
-				LocalPlayer.state:set("radioActive", true, true);
+				LocalPlayer.state:set("radioActive", true, false);
 				local checkFailed = false
 				while radioPressed do
 					local ped = PlayerPedId()
@@ -249,7 +249,7 @@ RegisterCommand('-radiotalk', function()
 		MumbleClearVoiceTargetPlayers(voiceTarget)
 		addVoiceTargets(callData)
 		TriggerEvent("pma-voice:radioActive", false)
-		LocalPlayer.state:set("radioActive", false, true);
+		LocalPlayer.state:set("radioActive", false, false);
 		playMicClicks(false)
 		if GetConvarInt('voice_enableRadioAnim', 1) == 1 then
 			StopAnimTask(PlayerPedId(), radioAnim.dict, radioAnim.anim, -4.0)
@@ -298,7 +298,7 @@ end
 local function addRadioDisableBit(bit)
 	local curVal = LocalPlayer.state.disableRadio or 0
 	curVal = curVal | bit
-	LocalPlayer.state:set("disableRadio", curVal, true)
+	LocalPlayer.state:set("disableRadio", curVal, false)
 end
 exports("addRadioDisableBit", addRadioDisableBit)
 
@@ -307,7 +307,7 @@ exports("addRadioDisableBit", addRadioDisableBit)
 local function removeRadioDisableBit(bit)
 	local curVal = LocalPlayer.state.disableRadio or 0
 	curVal = curVal & (~bit)
-	LocalPlayer.state:set("disableRadio", curVal, true)
+	LocalPlayer.state:set("disableRadio", curVal, false)
 end
 exports("removeRadioDisableBit", removeRadioDisableBit)
 

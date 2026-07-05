@@ -43,7 +43,7 @@ AddEventHandler('onClientResourceStart', function(resource)
 		setCallChannel(callChannel)
 	end
 	if not LocalPlayer.state.disableRadio then
-		LocalPlayer.state:set("disableRadio", 0, true)
+		LocalPlayer.state:set("disableRadio", 0, false)
 	end
 
 	print('Script initialization finished.')

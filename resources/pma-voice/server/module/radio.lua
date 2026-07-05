@@ -153,16 +153,25 @@ RegisterNetEvent('pma-voice:setPlayerRadio', function(radioChannel)
 end)
 
 --- syncs the player talking across all radio members
----@param talking boolean sets if the palyer is talking.
+---@param talking boolean sets if the player is talking.
 function setTalkingOnRadio(talking)
 	if GetConvarInt('voice_enableRadios', 1) ~= 1 then return end
-	voiceData[source] = voiceData[source] or defaultTable(source)
-	local plyVoice = voiceData[source]
+
+	local src = source
+
+	voiceData[src] = voiceData[src] or defaultTable(src)
+
+	-- sv_stateBagStrictMode compatible:
+	-- radioActive lo replica el servidor, no el cliente.
+	Player(src).state:set('radioActive', talking == true, true)
+
+	local plyVoice = voiceData[src]
 	local radioTbl = radioData[plyVoice.radio]
+
 	if radioTbl then
-		radioTbl[source] = talking
-		logger.verbose('[radio] Set %s to talking: %s on radio %s', source, talking, plyVoice.radio)
-		triggerEventForRadioChannel('pma-voice:setTalkingOnRadio', radioTbl, source, talking)
+		radioTbl[src] = talking
+		logger.verbose('[radio] Set %s to talking: %s on radio %s', src, talking, plyVoice.radio)
+		triggerEventForRadioChannel('pma-voice:setTalkingOnRadio', radioTbl, src, talking)
 	end
 end
 
