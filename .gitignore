@@ -1,7 +1,7 @@
-# ================================================================
+﻿# ================================================================
 # OXE_PROYECT Git Ignore
 # Versionamos el servidor completo, excepto secretos, runtime,
-# cachés, backups, mapeados y streams pesados.
+# cachÃ©s, backups, mapeados y streams pesados.
 # ================================================================
 
 # Secrets / local config
@@ -53,8 +53,8 @@ FXServer.exe
 **/streams/**
 
 # CFX default map folders
-resources/[cfx]/[gamemodes]/[maps]/
-resources/[cfx]/[gamemodes]/[maps]/**
+resources/\[cfx\]/\[gamemodes\]/\[maps\]/
+resources/\[cfx\]/\[gamemodes\]/\[maps\]/**
 
 # Common FiveM/GTA streamed map/model assets
 *.ymap
