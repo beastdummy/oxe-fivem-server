@@ -1,0 +1,75 @@
+@"
+# ================================================================
+# OXE_PROYECT Git Ignore
+# Versionamos el servidor completo, excepto secretos, runtime,
+# cachés, backups, mapeados y streams pesados.
+# ================================================================
+
+# Secrets / local config
+server.local.cfg
+*.secret.cfg
+.env
+.env.*
+
+# Backups / shell history
+*.bkp
+*.bak
+.replxx_history
+
+# txAdmin / runtime data
+txAdmin/
+cache/
+logs/
+log/
+crashes/
+crash-data/
+*.log
+
+
+# Node / build noise
+node_modules/
+dist/
+build/
+.cache/
+.pnpm-store/
+
+# Windows / editor
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# FXServer artifacts / binaries
+[ARTEFACTOS]/
+artifacts/
+FXServer.exe
+
+# ================================================================
+# Maps / MLO / streaming assets
+# ================================================================
+
+# Any stream folder
+**/stream/
+**/stream/**
+**/streams/
+**/streams/**
+
+# CFX default map folders
+resources/\[cfx\]/\[gamemodes\]/\[maps\]/
+resources/\[cfx\]/\[gamemodes\]/\[maps\]/**
+
+# Common FiveM/GTA streamed map/model assets
+*.ymap
+*.ytyp
+*.ydr
+*.ytd
+*.ybn
+*.yft
+*.ycd
+*.ymt
+*.ymf
+*.rpf
+
+# Temporary files
+*.tmp
+"@ | Set-Content .gitignore -Encoding UTF8
